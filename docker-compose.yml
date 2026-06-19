@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ./bank_management
+      dockerfile: Dockerfile
+    container_name: car-booking-backend
+    environment:
+      SERVER_PORT: 8080
+      APP_SEED_ENABLED: "true"
+      APP_SEED_RESET_ON_STARTUP: "true"
+      APP_SEED_RESET_ENDPOINT_ENABLED: "true"
+    ports:
+      - "18080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: car-booking-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8088:80"

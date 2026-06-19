@@ -1,0 +1,14 @@
+.vscode/
+*.log
+
+# Generated report output
+report/report.pdf
+
+# Frontend test output
+frontend/test-results/
+frontend/playwright-report/
+
+# Local env files
+.env
+.env.*
+!.env.example
