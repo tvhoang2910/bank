@@ -7,7 +7,7 @@
   <style>
     @page {
       size: A4;
-      margin: 18mm 16mm 18mm 16mm;
+      margin: 14mm 14mm 14mm 14mm;
     }
 
     :root {
@@ -28,17 +28,20 @@
       margin: 0;
       font-family: "Times New Roman", Times, serif;
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.36;
       background: #fff;
     }
 
     .page {
-      page-break-after: always;
-      min-height: 260mm;
+      margin-bottom: 10mm;
     }
 
-    .page:last-child {
-      page-break-after: auto;
+    .chapter-page {
+      page-break-before: always;
+    }
+
+    .chapter-page:first-of-type {
+      page-break-before: auto;
     }
 
     h1, h2, h3, h4 {
@@ -48,36 +51,36 @@
     }
 
     h1 {
-      font-size: 24px;
+      font-size: 22px;
       text-transform: uppercase;
       text-align: center;
       line-height: 1.4;
     }
 
     h2 {
-      font-size: 20px;
-      margin-bottom: 10px;
+      font-size: 18px;
+      margin-bottom: 8px;
       text-transform: uppercase;
     }
 
     h3 {
-      font-size: 17px;
-      margin-bottom: 8px;
-    }
-
-    h4 {
       font-size: 15px;
       margin-bottom: 6px;
     }
 
-    p, li, td, th {
+    h4 {
       font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    p, li, td, th {
+      font-size: 13px;
       text-align: justify;
     }
 
     p {
-      margin: 0 0 10px;
-      text-indent: 1.2cm;
+      margin: 0 0 6px;
+      text-indent: 1cm;
     }
 
     .no-indent {
@@ -85,12 +88,12 @@
     }
 
     ul, ol {
-      margin: 0 0 10px 22px;
+      margin: 0 0 8px 18px;
       padding: 0;
     }
 
     li {
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .cover {
@@ -99,6 +102,7 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 16mm 8mm 10mm;
+      page-break-after: always;
     }
 
     .cover-top,
@@ -125,7 +129,7 @@
 
     .cover-middle {
       text-align: center;
-      padding: 16mm 8mm;
+      padding: 12mm 8mm;
     }
 
     .cover-middle .subtitle {
@@ -140,7 +144,7 @@
 
     .cover-meta {
       width: 78%;
-      margin: 26px auto 0;
+      margin: 18px auto 0;
       border-collapse: collapse;
     }
 
@@ -155,8 +159,8 @@
     }
 
     .chapter-title {
-      margin-bottom: 16px;
-      padding-bottom: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -174,7 +178,7 @@
       background: var(--soft);
       padding: 12px 14px;
       border-radius: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
 
     .box.green {
@@ -185,21 +189,21 @@
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 8px;
       align-items: start;
     }
 
     .metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 14px 0 18px;
+      gap: 8px;
+      margin: 8px 0 12px;
     }
 
     .metric {
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 12px;
+      padding: 10px;
       background: var(--soft);
       text-align: center;
     }
@@ -215,12 +219,12 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 10px 0 14px;
+      margin: 6px 0 8px;
     }
 
     th, td {
       border: 1px solid var(--line);
-      padding: 8px;
+      padding: 6px;
       vertical-align: top;
     }
 
@@ -236,23 +240,24 @@
       background: #f8fafc;
       border: 1px solid var(--line);
       border-radius: 6px;
-      padding: 10px;
+      padding: 8px;
       text-indent: 0;
     }
 
     .figure {
-      margin: 10px 0 14px;
+      margin: 8px 0 10px;
     }
 
     .figure img {
-      width: 100%;
+      width: 74%;
       display: block;
+      margin: 0 auto;
       border: 1px solid var(--line);
       border-radius: 8px;
     }
 
     .caption {
-      margin-top: 6px;
+      margin-top: 4px;
       font-size: 12px;
       color: var(--muted);
       text-align: center;
@@ -261,12 +266,13 @@
     }
 
     .diagram {
-      width: 100%;
+      width: 80%;
       display: block;
+      margin: 0 auto;
       border: 1px solid var(--line);
       border-radius: 8px;
       background: #fff;
-      padding: 8px;
+      padding: 6px;
     }
 
     .small-note {
@@ -290,6 +296,15 @@
 
     .toc-row span:first-child {
       flex: 1;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -321,7 +336,7 @@
     </div>
 
     <div class="cover-bottom">
-      <h3>TP. Hồ Chí Minh, năm 2026</h3>
+      <h3>Hà Nội, năm 2026</h3>
     </div>
   </section>
 
@@ -695,7 +710,20 @@ ArrayList&lt;Booking&gt;</div>
       </tbody>
     </table>
 
-    <h3>5.2. Hướng dẫn chạy chương trình</h3>
+    <h3>5.2. Hướng dẫn chạy chương trình bằng Docker Compose</h3>
+    <p>Để thuận tiện cho việc chấm bài trên các máy chưa cài sẵn Java, Maven hoặc Node.js, hệ thống được đóng gói thêm theo hướng Docker Compose. Đây là cách chạy được khuyến nghị trong quá trình demo vì chỉ cần Docker là có thể build và khởi động đồng thời cả frontend lẫn backend.</p>
+    <p class="no-indent"><strong>Các bước chạy:</strong></p>
+    <div class="code">docker compose up --build -d</div>
+    <p>Sau khi khởi động thành công, hệ thống có thể được truy cập tại các địa chỉ sau:</p>
+    <ul>
+      <li>Frontend: <strong>http://localhost:8088</strong></li>
+      <li>Backend API: <strong>http://localhost:18080/api</strong></li>
+    </ul>
+    <p class="no-indent"><strong>Dừng hệ thống:</strong></p>
+    <div class="code">docker compose down</div>
+
+    <h3>5.3. Hướng dẫn chạy cục bộ không dùng Docker</h3>
+    <p>Trong trường hợp cần chạy riêng từng thành phần để phục vụ phát triển hoặc kiểm thử, hệ thống vẫn hỗ trợ cách khởi động cục bộ như sau.</p>
     <p class="no-indent"><strong>Chạy backend:</strong></p>
     <div class="code">cd bank_management
 mvn spring-boot:run</div>
@@ -705,9 +733,12 @@ mvn spring-boot:run</div>
 npm install
 npm run dev</div>
 
-    <p>Hệ thống sử dụng cổng mặc định là <strong>8080</strong> cho backend và <strong>5173</strong> cho frontend. Frontend sẽ gửi các yêu cầu API thông qua đường dẫn <span class="code" style="padding:2px 6px;">/api</span> và được Vite chuyển tiếp sang backend.</p>
+    <p>Khi chạy cục bộ, hệ thống sử dụng cổng mặc định là <strong>8080</strong> cho backend và <strong>5173</strong> cho frontend. Frontend sẽ gửi các yêu cầu API thông qua đường dẫn <span class="code" style="padding:2px 6px;">/api</span> và được Vite chuyển tiếp sang backend.</p>
 
-    <h3>5.3. Tài khoản mẫu</h3>
+    <h3>5.4. Mã nguồn và liên kết GitHub</h3>
+    <p>Bản mã nguồn của đề tài được quản lý trong một repository chung cho cả frontend, backend, báo cáo và cấu hình Docker Compose. Liên kết GitHub của dự án là: <a href="https://github.com/tvhoang2910/bank">https://github.com/tvhoang2910/bank</a>.</p>
+
+    <h3>5.5. Tài khoản mẫu</h3>
     <table>
       <thead>
         <tr>
